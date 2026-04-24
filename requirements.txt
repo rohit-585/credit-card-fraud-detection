@@ -1,0 +1,9 @@
+flask
+scikit-learn
+xgboost
+pandas
+numpy
+matplotlib
+seaborn
+imbalanced-learn
+shap

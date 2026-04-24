@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark px-4">
+    <span class="navbar-brand fw-bold">💳 Credit Card Fraud Detection</span>
+    <a href="/history" class="btn btn-outline-light btn-sm">📋 History</a>
+</nav>
+
+<div class="container mt-4">
+
+    <!-- Result Card -->
+    <div class="card shadow p-4 text-center mb-4">
+        <h3 class="mb-3">Prediction Result</h3>
+
+        {% if prediction == 1 %}
+            <div class="alert alert-danger fs-4 fw-bold">🚨 {{ result }}</div>
+        {% else %}
+            <div class="alert alert-success fs-4 fw-bold">✅ {{ result }}</div>
+        {% endif %}
+
+        <p class="fs-5">Confidence: <strong>{{ confidence }}%</strong></p>
+
+        <!-- Confidence Bar -->
+        <div class="progress mb-3" style="height: 25px;">
+            <div class="progress-bar
+                {% if prediction == 1 %} bg-danger {% else %} bg-success {% endif %}"
+                style="width: {{ confidence }}%">
+                {{ confidence }}%
+            </div>
+        </div>
+
+        <a href="/" class="btn btn-secondary px-4">🔄 New Prediction</a>
+    </div>
+
+    <!-- SHAP Chart -->
+    <div class="card shadow p-4 mb-4">
+        <h5 class="mb-3">🔍 Why This Prediction?</h5>
+        <img src="{{ url_for('static', filename='shap_single.png') }}"
+             class="img-fluid" alt="SHAP Explanation">
+    </div>
+
+    <!-- What-If Simulator -->
+    <div class="card shadow p-4 mb-4">
+        <h5 class="mb-3">🧪 What-If Simulator</h5>
+        <p class="text-muted">Change any value and see how prediction changes!</p>
+
+        <form action="/whatif" method="post">
+            <div class="row">
+                {% for f in features %}
+                <div class="col-md-4 mb-3">
+                    <label class="form-label fw-semibold">{{ f }}</label>
+                    <input type="number" step="any" name="{{ f }}"
+                           class="form-control"
+                           value="{{ input_data[f] }}" required>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="text-center mt-3">
+                <button type="submit" class="btn btn-warning px-5">
+                    🔁 Simulate
+                </button>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>
